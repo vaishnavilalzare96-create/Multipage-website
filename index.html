@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Page Website</title>
+    
+    <!-- Embedded CSS -->
+    <style>
+        /* General Styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        header {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            background-color: #444;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 14px 20px;
+            text-align: center;
+        }
+
+        nav a:hover {
+            background-color: #575757;
+        }
+
+        .content {
+            padding: 20px;
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-container input[type="text"],
+        .form-container input[type="email"],
+        .form-container input[type="password"],
+        .form-container textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .form-container button {
+            width: 100%;
+            padding: 12px;
+            background-color: #333;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .form-container button:hover {
+            background-color: #444;
+        }
+
+        footer {
+            text-align: center;
+            background-color: #333;
+            color: white;
+            padding: 10px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+
+        .about-us p {
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        .home-content h2, .about-us h2, .registration h2 {
+            text-align: center;
+        }
+
+        /* Hide all sections by default, except the Home */
+        .section {
+            display: none;
+        }
+
+        /* Show the active section */
+        .active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <h1>My Website</h1>
+    </header>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <a href="#home" onclick="showSection('home')">Home</a>
+        <a href="#registration" onclick="showSection('registration')">Registration</a>
+        <a href="#about-us" onclick="showSection('about-us')">About Us</a>
+    </nav>
+
+    <!-- Content Sections -->
+    <div id="home" class="content section active home-content">
+        <h2>Welcome to Our Website</h2>
+        <p>This is the home page where we introduce our site and offer some basic information. Explore the other sections for more details.</p>
+    </div>
+
+    <div id="registration" class="content section registration">
+        <h2>Registration Form</h2>
+        <div class="form-container">
+            <form action="#" method="post">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" required>
+
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="4" required></textarea>
+
+                <button type="submit">Register</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="about-us" class="content section about-us">
+        <h2>About Us</h2>
+        <p>We are a team of passionate individuals working to create great user experiences and provide valuable content. Our mission is to help people achieve their goals and improve their lives. Join us in our journey!</p>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 My Website. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript to handle the active section display -->
+    <script>
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Show the selected section
+            const activeSection = document.getElementById(sectionId);
+            activeSection.classList.add('active');
+        }
+    </script>
+
+</body>
+</html>
